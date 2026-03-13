@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0f172a;
+  color: #f1f5f9;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@keyframes slideGradient {
+  0% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gradient-pulse {
+  display: inline-block;
+  background: linear-gradient(90deg,
+    #ffffff 0%,
+    #ffffff 25%,
+    #06b6d4 50%,
+    #ffffff 75%,
+    #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: slideGradient 3s linear infinite;
+}
+
+/* Dark mode gradient */
+.dark .gradient-pulse {
+  display: inline-block;
+  background: linear-gradient(90deg,
+    #ffffff 0%,
+    #ffffff 25%,
+    #06b6d4 50%,
+    #ffffff 75%,
+    #ffffff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: slideGradient 3s linear infinite;
+}
+
+@keyframes tiltRotate {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.tilt-animate {
+  animation: tiltRotate 4s ease-in-out infinite;
+}
+
+@keyframes typing {
+  0% {
+    width: 0ch;
+  }
+  40% {
+    width: 18ch;
+  }
+  60% {
+    width: 18ch;
+  }
+  65% {
+    width: 0ch;
+  }
+  100% {
+    width: 0ch;
+  }
+}
+
+.typing-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 6s steps(18, end) infinite;
+  border-right: 3px solid #06b6d4;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.6);
+}
